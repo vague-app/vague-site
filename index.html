@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vague — Respirer pour ralentir</title>
+  <meta name="description" content="Vague, l'application de respiration guidée : 15 techniques pour se calmer, dormir, se concentrer, retrouver de l'énergie et préparer son sport, plus un entraînement à l'apnée. Sans compte, sans publicité.">
+  <meta name="theme-color" content="#06080D">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Vague — Respirer pour ralentir">
+  <meta property="og:description" content="Respiration guidée, sans compte et sans publicité. Bientôt sur Android.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sora-200.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Vague, accueil">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>vague</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-optional" href="#besoins">Besoins</a>
+        <a class="nav-optional" href="#techniques">Techniques</a>
+        <a href="support.html">Aide</a>
+        <a href="privacy.html">Confidentialité</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ——— Hero ——— -->
+    <section class="hero" aria-labelledby="titre">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Respiration guidée</p>
+          <h1 id="titre">Respirer<br>pour ralentir.</h1>
+          <p class="lead">Choisissez ce dont vous avez besoin, suivez l'anneau, laissez votre souffle faire le reste. Quelques minutes suffisent.</p>
+          <div class="hero-actions">
+            <a class="soon" href="#disponibilite" aria-describedby="soon-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+              <span class="soon-text"><strong>Bientôt sur Android</strong></span>
+            </a>
+            <p class="hero-note" id="soon-note">Sans compte, sans publicité, sans traceur.</p>
+          </div>
+        </div>
+
+        <div class="breath" data-breath style="--phase-color: #7FB2FF">
+          <div class="ring-wrap">
+            <div class="ring-glow" aria-hidden="true"></div>
+            <svg viewBox="0 0 200 200" role="img" aria-label="Anneau de respiration : inspirez, retenez, expirez">
+              <circle class="ring-track" cx="100" cy="100" r="88" fill="none" stroke-width="10"/>
+              <g transform="rotate(-90 100 100)">
+                <circle class="ring-segment" data-kind="inhale" cx="100" cy="100" r="88" fill="none" stroke="#7FB2FF" stroke-width="10" pathLength="100" stroke-linecap="round" opacity="0.22"/>
+                <circle class="ring-segment" data-kind="hold" cx="100" cy="100" r="88" fill="none" stroke="#F0B860" stroke-width="10" pathLength="100" stroke-linecap="round" opacity="0.22"/>
+                <circle class="ring-segment" data-kind="exhale" cx="100" cy="100" r="88" fill="none" stroke="#6ED3B2" stroke-width="10" pathLength="100" stroke-linecap="round" opacity="0.22"/>
+                <circle class="ring-progress" cx="100" cy="100" r="88" fill="none" stroke="#7FB2FF" stroke-width="10" pathLength="100" stroke-linecap="round" stroke-dasharray="0 100"/>
+              </g>
+              <circle class="ring-disc" cx="100" cy="100" r="38" fill="#121C2E"/>
+            </svg>
+            <div class="ring-center" aria-hidden="true">
+              <span class="ring-phase">Inspirez</span>
+              <span class="ring-count">4</span>
+              <span class="ring-hint">Par le nez</span>
+            </div>
+          </div>
+
+          <p class="sr-only" data-live aria-live="polite"></p>
+
+          <div class="breath-controls">
+            <button class="play" type="button" data-play aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+              <span>Essayer</span>
+            </button>
+          </div>
+          <div class="breath-controls" role="group" aria-label="Rythme de la démonstration, en secondes">
+            <button class="chip" type="button" data-preset="4,4,6" aria-pressed="true">4 · 4 · 6</button>
+            <button class="chip" type="button" data-preset="4,7,8" aria-pressed="false">4 · 7 · 8</button>
+            <button class="chip" type="button" data-preset="3,2,5" aria-pressed="false">3 · 2 · 5</button>
+          </div>
+          <ul class="phase-legend" aria-label="Couleurs des phases">
+            <li><i style="background:#7FB2FF"></i>Inspirer</li>
+            <li><i style="background:#F0B860"></i>Rétention</li>
+            <li><i style="background:#6ED3B2"></i>Expirer</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— Besoins ——— -->
+    <section class="section section-alt" id="besoins" aria-labelledby="besoins-titre">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">6 besoins</p>
+          <h2 id="besoins-titre">De quoi avez-vous besoin ?</h2>
+          <p>Vague part de votre besoin du moment, puis vous propose la technique adaptée au temps dont vous disposez.</p>
+        </div>
+
+        <ul class="needs">
+          <li class="need reveal" style="--accent: var(--calme)">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></span>
+            <h3>Me calmer</h3>
+            <p>Faire retomber la tension, en 30 secondes ou en 5 minutes.</p>
+          </li>
+          <li class="need reveal" style="--accent: var(--sommeil); --delay: 60ms">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+            <h3>Dormir</h3>
+            <p>Ralentir le souffle au moment de se coucher.</p>
+          </li>
+          <li class="need reveal" style="--accent: var(--focus); --delay: 120ms">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg></span>
+            <h3>Me concentrer</h3>
+            <p>Garder la tête froide et une attention stable.</p>
+          </li>
+          <li class="need reveal" style="--accent: var(--energie)">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <h3>Avoir de l'énergie</h3>
+            <p>Respirations rapides : toujours assis, au sec, jamais au volant.</p>
+          </li>
+          <li class="need reveal" style="--accent: var(--apnee); --delay: 60ms">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+            <h3>M'entraîner à l'apnée</h3>
+            <p>Rétention max, tables CO₂ et rétention à vide, avec l'historique de vos records.</p>
+            <p class="need-list">Au sec uniquement, jamais dans l'eau.</p>
+          </li>
+          <li class="need reveal" style="--accent: var(--sport); --delay: 120ms">
+            <span class="need-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></span>
+            <h3>Préparer mon sport</h3>
+            <p>Avant, pendant et après l'effort.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ——— Techniques ——— -->
+    <section class="section" id="techniques" aria-labelledby="techniques-titre">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">15 techniques</p>
+          <h2 id="techniques-titre">Les techniques de la première version</h2>
+          <p>Chaque technique indique sa durée, son niveau et l'état des connaissances : étudiée, quelques études ou tradition.</p>
+        </div>
+
+        <div class="tech-groups">
+          <div class="tech-group reveal" style="--accent: var(--calme)">
+            <h3 class="tech-group-title">Me calmer</h3>
+            <ul class="techs">
+              <li class="tech">
+                <div class="tech-top"><h4>Soupir physiologique</h4><span class="tech-duration">30 s</span></div>
+                <p>Faire retomber la tension tout de suite.</p>
+                <ul class="tags"><li>Étudiée</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Expiration prolongée</h4><span class="tech-duration">3 min</span></div>
+                <p>Ralentir le corps en allongeant chaque expiration.</p>
+                <ul class="tags"><li>Étudiée</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Cohérence cardiaque</h4><span class="tech-duration">5 min</span></div>
+                <p>Retrouver un rythme régulier, idéal en routine.</p>
+                <ul class="tags"><li>Étudiée</li><li>Facile</li></ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tech-group reveal" style="--accent: var(--sommeil)">
+            <h3 class="tech-group-title">Dormir</h3>
+            <ul class="techs">
+              <li class="tech">
+                <div class="tech-top"><h4>4-7-8</h4><span class="tech-duration">1 min 15</span></div>
+                <p>Ralentir fortement le souffle avant de dormir.</p>
+                <ul class="tags"><li>Quelques études</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Expiration 4-8</h4><span class="tech-duration">5 min</span></div>
+                <p>Une respiration très lente pour glisser vers le sommeil.</p>
+                <ul class="tags"><li>Quelques études</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Bhramari (respiration de l'abeille)</h4><span class="tech-duration">1 min 30</span></div>
+                <p>Apaiser le mental grâce à un bourdonnement doux.</p>
+                <ul class="tags"><li>Quelques études</li><li>Facile</li></ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tech-group reveal" style="--accent: var(--focus)">
+            <h3 class="tech-group-title">Me concentrer</h3>
+            <ul class="techs">
+              <li class="tech">
+                <div class="tech-top"><h4>Respiration carrée (box breathing)</h4><span class="tech-duration">4 min</span></div>
+                <p>Garder la tête froide sous pression.</p>
+                <ul class="tags"><li>Quelques études</li><li>Intermédiaire</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Respiration alternée</h4><span class="tech-duration">2 min 40</span></div>
+                <p>Se recentrer en respirant une narine après l'autre.</p>
+                <ul class="tags"><li>Quelques études</li><li>Intermédiaire</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Respiration résonante</h4><span class="tech-duration">5 min</span></div>
+                <p>Une respiration lente et régulière pour une attention stable.</p>
+                <ul class="tags"><li>Étudiée</li><li>Facile</li></ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tech-group reveal" style="--accent: var(--energie)">
+            <h3 class="tech-group-title">Avoir de l'énergie</h3>
+            <ul class="techs">
+              <li class="tech">
+                <div class="tech-top"><h4>Respiration énergisante</h4><span class="tech-duration">5 min</span></div>
+                <p>Se réveiller progressivement, sans à-coups.</p>
+                <ul class="tags"><li>Quelques études</li><li class="tag-advanced">Avancé</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Kapalabhati</h4><span class="tech-duration">3 min</span></div>
+                <p>Un coup de fouet rapide par des expirations actives.</p>
+                <ul class="tags"><li>Tradition</li><li class="tag-advanced">Avancé</li></ul>
+              </li>
+              <li class="tech">
+                <div class="tech-top"><h4>Bhastrika</h4><span class="tech-duration">2 min</span></div>
+                <p>Le souffle du soufflet, plus intense.</p>
+                <ul class="tags"><li>Tradition</li><li class="tag-advanced">Avancé</li></ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tech-group reveal" style="--accent: var(--sport)">
+            <h3 class="tech-group-title">Préparer mon sport</h3>
+            <ul class="techs">
+              <li class="tech">
+                <span class="tech-overline">AVANT</span>
+                <div class="tech-top"><h4>Se recentrer avant l'effort</h4><span class="tech-duration">2 min</span></div>
+                <p>Calmer le trac et se concentrer avant une compétition ou une séance importante.</p>
+                <ul class="tags"><li>Quelques études</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <span class="tech-overline">ENTRE</span>
+                <div class="tech-top"><h4>Entre deux séries</h4><span class="tech-duration">30 s</span></div>
+                <p>Récupérer vite entre deux séries ou deux fractionnés.</p>
+                <ul class="tags"><li>Étudiée</li><li>Facile</li></ul>
+              </li>
+              <li class="tech">
+                <span class="tech-overline">APRÈS</span>
+                <div class="tech-top"><h4>Récupérer</h4><span class="tech-duration">6 min</span></div>
+                <p>Faire redescendre le souffle et le cœur après l'effort.</p>
+                <ul class="tags"><li>Quelques études</li><li>Facile</li></ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——— Atouts ——— -->
+    <section class="section section-alt" aria-labelledby="atouts-titre">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Pensée pour vous laisser tranquille</p>
+          <h2 id="atouts-titre">Guidé, même les yeux fermés</h2>
+        </div>
+        <ul class="features">
+          <li class="feature reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>
+            <h3>Un anneau à suivre</h3>
+            <p>Il se remplit à l'inspiration et se vide à l'expiration, avec une couleur par phase.</p>
+          </li>
+          <li class="feature reveal" style="--delay: 60ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg>
+            <h3>Des vibrations</h3>
+            <p>Des tapotements suivent chaque respiration, pour pratiquer sans regarder l'écran.</p>
+          </li>
+          <li class="feature reveal" style="--delay: 120ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>
+            <h3>Des sons doux</h3>
+            <p>Une note qui monte, un tintement, une note qui descend. Le mode silencieux est respecté.</p>
+          </li>
+          <li class="feature reveal" style="--delay: 180ms">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <h3>Rien ne quitte votre téléphone</h3>
+            <p>Aucun compte, aucune publicité, aucun traceur. Vos réglages restent sur l'appareil.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ——— Disponibilité et mention bien-être ——— -->
+    <section class="section" id="disponibilite" aria-labelledby="dispo-titre">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Disponibilité</p>
+          <h2 id="dispo-titre">Bientôt sur Android</h2>
+          <p>Vague arrive bientôt sur Android. Une question en attendant ? Écrivez-nous depuis la page <a href="support.html">Aide et contact</a>.</p>
+        </div>
+        <div class="notice reveal" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></svg>
+          <p><strong>Une application de bien-être, pas un dispositif médical.</strong> Vague accompagne des exercices de respiration. Elle ne pose aucun diagnostic, ne soigne aucune maladie et ne remplace pas l'avis d'un professionnel de santé. Arrêtez un exercice en cas de vertige, de douleur dans la poitrine ou de malaise.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Vague, accueil">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>vague</span>
+      </a>
+      <nav aria-label="Liens du pied de page">
+        <a href="support.html">Aide et contact</a>
+        <a href="privacy.html">Politique de confidentialité</a>
+      </nav>
+      <p>© <span data-year>2026</span> Radium Digital</p>
+    </div>
+  </footer>
+</body>
+</html>
